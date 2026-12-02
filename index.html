@@ -1,32 +1,76 @@
-<form id="subscribeForm">
-  <input type="email" id="subscriberEmail" name="email" placeholder="Enter your email" required>
-  <button type="submit">Head to Home Page</button>
-</form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUK JOVAN TRADES | Access Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
 
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTVWe2P7RYaElH3gR2OBhgFh3m9Aiag5gp-yd9T2pD9iHJt0A0gP0U7mgeaW1R0vif4Q/exec";
+  <div class="glass-container">
+    
+    <!-- Brand Section -->
+    <section class="glass-card brand-section">
+      <span class="badge">OFFICIAL PORTAL</span>
+      <h1>LUK JOVAN TRADES</h1>
+      <p class="motto">"Precision, Patience, and Market Discipline."</p>
+      <p class="bio">
+        Welcome to the central hub for forex market breakdowns, MetaTrader 5 guides, and exclusive trading resources.
+      </p>
+    </section>
 
-  document.getElementById("subscribeForm").addEventListener("submit", function (e) {
-    e.preventDefault();
+    <!-- Email Subscription Form Section -->
+    <section class="glass-card form-section">
+      <h2>Get Instant Access</h2>
+      <p>Enter your email address below to receive site updates and unlock the home page.</p>
+      
+      <form id="subscribeForm">
+        <input type="email" id="subscriberEmail" name="email" placeholder="Enter your email" required>
+        <button type="submit" class="primary-btn">Head to Home Page</button>
+      </form>
+    </section>
 
-    const email = document.getElementById("subscriberEmail").value;
-    const button = this.querySelector("button");
-    button.disabled = true;
-    button.textContent = "Saving...";
+    <!-- Social Media Section -->
+    <section class="glass-card social-section">
+      <h3>Connect With Me</h3>
+      <div class="social-buttons">
+        <a href="https://www.youtube.com/@lukwagoJovan077" target="_blank" rel="noopener" class="social-btn">YouTube</a>
+        <a href="https://www.tiktok.com/@luk_jovan" target="_blank" rel="noopener" class="social-btn">TikTok</a>
+        <a href="https://www.tiktok.com/@fxdiscipline01" target="_blank" rel="noopener" class="social-btn">FX Discipline</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="social-btn">GitHub</a>
+      </div>
+    </section>
 
-    const formData = new URLSearchParams();
-    formData.append("email", email);
+  </div>
 
-    fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
-    })
-      .then(() => {
-        window.location.href = "index.html";
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTVWe2P7RYaElH3gR2OBhgFh3m9Aiag5gp-yd9T2pD9iHJt0A0gP0U7mgeaW1R0vif4Q/exec";
+
+    document.getElementById("subscribeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("subscriberEmail").value;
+      const button = this.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      const formData = new URLSearchParams();
+      formData.append("email", email);
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
       })
-      .catch(() => {
-        window.location.href = "index.html";
-      });
-  });
-</script>
+        .then(() => {
+          window.location.href = "index.html";
+        })
+        .catch(() => {
+          window.location.href = "index.html";
+        });
+    });
+  </script>
+
+</body>
+</html>
