@@ -1,22 +1,29 @@
-body {
-    min-height: 100vh;
-    color: #ffffff;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
 }
 
-/* Login Page Background */
+body {
+    min-height: 100vh;
+    color: #ecfdf5;
+}
+
+/* Green Portal Background */
 body.login-body {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 2rem 1rem;
-    background: linear-gradient(135deg, #1a0b2e 0%, #3b185f 50%, #16213e 100%);
+    background: linear-gradient(135deg, #052e16 0%, #065f46 50%, #042f2e 100%);
 }
 
-/* Home Page Purple Background */
+/* Home Page Green Background */
 body.home-body {
     display: flex;
     flex-direction: column;
-    background: linear-gradient(135deg, #4c057a 0%, #6a0dad 50%, #3b0764 100%);
+    background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #022c22 100%);
 }
 
 .glass-container {
@@ -27,61 +34,113 @@ body.home-body {
     width: 100%;
 }
 
-/* iPhone Glassmorphism Card Style */
+/* Glassmorphism Card Style */
 .glass-card {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(16, 185, 129, 0.12);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-top: 1px solid rgba(255, 255, 255, 0.45);
-    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(110, 231, 183, 0.25);
+    border-top: 1px solid rgba(167, 243, 208, 0.45);
+    border-left: 1px solid rgba(167, 243, 208, 0.35);
     border-radius: 26px;
     padding: 1.75rem;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
     text-align: center;
+    overflow: hidden;
+}
+
+/* Top Photo Fading Down Into H1 */
+.brand-section {
+    position: relative;
+    padding-top: 0;
+}
+
+.top-banner-wrapper {
+    position: relative;
+    width: calc(100% + 3.5rem);
+    margin-left: -1.75rem;
+    margin-bottom: -2.5rem;
+    height: 210px;
+    overflow: hidden;
+}
+
+.top-banner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 20%;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 100%);
+}
+
+.top-banner-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 46, 22, 0.08) 30%,
+        rgba(6, 78, 59, 0.72) 75%,
+        rgba(5, 46, 22, 0.98) 100%
+    );
+    pointer-events: none;
 }
 
 /* Brand Section */
 .badge {
+    position: relative;
+    z-index: 2;
     display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(16, 185, 129, 0.28);
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    color: #a7f3d0;
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
 }
 
 .brand-section h1 {
+    position: relative;
+    z-index: 2;
     font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
     margin-bottom: 0.35rem;
 }
 
 .motto {
+    position: relative;
+    z-index: 2;
     font-size: 0.9rem;
     font-style: italic;
-    color: #d8b4fe;
+    color: #6ee7b7;
     margin-bottom: 0.85rem;
 }
 
 .bio {
+    position: relative;
+    z-index: 2;
     font-size: 0.92rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(236, 253, 245, 0.88);
 }
 
 /* Form Section */
 .form-section h2 {
     font-size: 1.3rem;
+    color: #ffffff;
     margin-bottom: 0.35rem;
 }
 
 .form-section p {
     font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(209, 250, 229, 0.82);
     margin-bottom: 1rem;
 }
 
@@ -89,43 +148,44 @@ input[type="email"] {
     width: 100%;
     padding: 14px 16px;
     margin-bottom: 1rem;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(2, 44, 34, 0.55);
+    border: 1px solid rgba(110, 231, 183, 0.3);
     border-radius: 14px;
     color: #ffffff;
     font-size: 0.95rem;
     outline: none;
-    transition: border 0.2s ease;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 input[type="email"]::placeholder {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(167, 243, 208, 0.55);
 }
 
 input[type="email"]:focus {
-    border-color: rgba(255, 255, 255, 0.75);
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
 }
 
 .primary-btn {
     width: 100%;
     padding: 14px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #2b0947;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
     font-weight: 700;
     font-size: 0.95rem;
-    border: none;
+    border: 1px solid rgba(167, 243, 208, 0.35);
     border-radius: 14px;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease;
+    transition: transform 0.15s ease, filter 0.2s ease;
 }
 
 .primary-btn:hover {
-    background: #ffffff;
+    filter: brightness(1.08);
     transform: translateY(-1px);
 }
 
 .primary-btn:disabled {
-    opacity: 0.7;
+    opacity: 0.65;
     cursor: not-allowed;
     transform: none;
 }
@@ -134,7 +194,7 @@ input[type="email"]:focus {
 .social-section h3 {
     font-size: 1rem;
     margin-bottom: 1rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: #d1fae5;
 }
 
 .social-buttons {
@@ -145,9 +205,9 @@ input[type="email"]:focus {
 
 .social-btn {
     text-decoration: none;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ecfdf5;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(110, 231, 183, 0.28);
     padding: 11px 10px;
     border-radius: 14px;
     font-size: 0.85rem;
@@ -156,7 +216,7 @@ input[type="email"]:focus {
 }
 
 .social-btn:hover {
-    background: rgba(255, 255, 255, 0.28);
+    background: rgba(16, 185, 129, 0.32);
     transform: translateY(-1px);
 }
 
@@ -166,10 +226,10 @@ input[type="email"]:focus {
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 2rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(6, 78, 59, 0.45);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(110, 231, 183, 0.22);
 }
 
 .glass-nav h1 {
@@ -178,9 +238,9 @@ input[type="email"]:focus {
 
 .logout-btn {
     padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(16, 185, 129, 0.22);
+    color: #ecfdf5;
+    border: 1px solid rgba(110, 231, 183, 0.35);
     border-radius: 12px;
     cursor: pointer;
 }
@@ -201,4 +261,15 @@ main {
 
 .update-card h3 {
     margin-bottom: 0.5rem;
+}
+
+@media (max-width: 480px) {
+    .top-banner-wrapper {
+        height: 175px;
+        margin-bottom: -2.25rem;
+    }
+
+    .brand-section h1 {
+        font-size: 1.5rem;
+    }
 }
