@@ -131,6 +131,12 @@ input[type="email"]:focus {
     transform: translateY(-1px);
 }
 
+.primary-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
 /* Social Media Section */
 .social-section h3 {
     font-size: 1rem;
