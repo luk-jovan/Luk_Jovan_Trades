@@ -31,9 +31,38 @@
       <p>Enter your email address below to receive site updates and unlock the home page.</p>
 
       <form id="subscribeForm">
-        <input type="email" id="subscriberEmail" name="email" placeholder="Enter your email" required>
-        <button type="submit" class="primary-btn">Head to Home Page</button>
-      </form>
+  <input type="email" id="subscriberEmail" name="email" placeholder="Enter your email" required>
+  <button type="submit" class="primary-btn">Head to Home Page</button>
+</form>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTVWe2P7RYaElH3gR2OBhgFh3m9Aiag5gp-yd9T2pD9iHJt0A0gP0U7mgeaW1R0vif4Q/exec";
+  const HOME_PAGE_URL = "homepage.html";
+
+  document.getElementById("subscribeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("subscriberEmail").value;
+    const button = this.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    const formData = new URLSearchParams();
+    formData.append("email", email);
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    })
+      .then(() => {
+        window.location.href = HOME_PAGE_URL;
+      })
+      .catch(() => {
+        window.location.href = HOME_PAGE_URL;
+      });
+  });
+</script>
     </section>
 
     <!-- Social Media Section -->
